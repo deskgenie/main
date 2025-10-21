@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desk Genie · AI Reception for Your Business</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="container header">
+    <div class="brand">Desk<span class="gold">Genie</span></div>
+    <nav class="nav">
+      <a href="/booking.html">Book</a>
+      <a href="/pay.html">Pay</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1 class="h1">Welcome to Desk Genie</h1>
+      <p class="lead">Your 24/7 AI receptionist — smart, reliable, and affordable. Helping small businesses never miss a call again.</p>
+      <a class="btn" href="/booking.html">Book a Demo</a>
+    </section>
+  </main>
+
+  <footer class="footer container small">
+    © 2025 Desk Genie LLC · <a href="mailto:ginogiraffa@deskgenie.net">ginogiraffa@deskgenie.net</a>
+  </footer>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Meeting · Desk Genie</title>
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</head>
+<body>
+<header class="container header">
+  <div class="brand">Desk<span class="gold">Genie</span></div>
+  <nav class="nav">
+    <a href="/">Home</a>
+    <a href="/pay.html">Pay</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="card">
+    <h1 class="h1">Book a Meeting with Desk Genie</h1>
+    <p class="lead">Pick a time that works for you. Easy scheduling, instant confirmation.</p>
+    <div class="calendly-inline-widget"
+         data-url="https://calendly.com/deskgenie/intro-call"
+         style="min-width:320px;height:780px;"></div>
+  </section>
+</main>
+<footer class="footer container small">
+  © 2025 Desk Genie LLC · <a href="mailto:ginogiraffa@deskgenie.net">ginogiraffa@deskgenie.net</a>
+</footer>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay for Service · Desk Genie</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header class="container header">
+  <div class="brand">Desk<span class="gold">Genie</span></div>
+  <nav class="nav">
+    <a href="/">Home</a>
+    <a href="/booking.html">Book</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h1 class="h1">Secure Checkout</h1>
+    <p class="lead">Pay safely through Stripe. You’ll receive an instant receipt and we’ll reach out to start your onboarding.</p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+      <button class="btn" data-price="setup">Setup Fee – $149</button>
+      <button class="btn" data-price="starter">Starter Plan – $249/mo</button>
+      <button class="btn" data-price="pro">Pro Plan – $349/mo</button>
+      <button class="btn" data-price="elite">Elite Plan – $699/mo</button>
+    </div>
+
+    <p class="note" style="margin-top:20px">All payments are processed securely via Stripe. You’ll get a receipt by email.</p>
+    <div id="msg" class="small" style="margin-top:10px;color:#a9b6d3"></div>
+  </section>
+</main>
+
+<footer class="footer container small">
+  © 2025 Desk Genie LLC · <a href="mailto:ginogiraffa@deskgenie.net">ginogiraffa@deskgenie.net</a>
+</footer>
+
+<script>
+const PRICE_IDS = {
+  setup: "PRICE_SETUP_ID",
+  starter: "PRICE_STARTER_SUB_ID",
+  pro: "PRICE_PRO_SUB_ID",
+  elite: "PRICE_ELITE_SUB_ID"
+};
+
+document.querySelectorAll("button[data-price]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const priceKey = btn.dataset.price;
+    const priceId = PRICE_IDS[priceKey];
+    document.getElementById("msg").textContent = "Redirecting to checkout...";
+    try {
+      const res = await fetch("/.netlify/functions/create-checkout-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ price: priceId })
+      });
+      const { url } = await res.json();
+      window.location.href = url;
+    } catch (e) {
+      document.getElementById("msg").textContent = "Error starting checkout.";
+    }
+  });
+});
+</script>
+</body>
+</html>
+:root {
+  --navy:#0b214a;
+  --gold:#d4af37;
+  --bg:#0e1420;
+  --text:#e7ecf5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--gold);text-decoration:none}
+.container{max-width:960px;margin:0 auto;padding:24px}
+.header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1)}
+.brand{font-weight:800;font-size:22px}.gold{color:var(--gold)}
+.nav a{margin-left:16px;color:#cfd7ea}
+.card{background:#111a2a;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px;margin-top:24px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+.h1{margin:0 0 8px;font-size:32px;font-weight:800}
+.lead{margin:0 0 16px;color:#a9b6d3}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#f3e09c);color:#111;padding:12px 20px;border-radius:12px;font-weight:700}
+.footer{margin:50px 0 10px;color:#9faecb;font-size:14px;text-align:center}
+import Stripe from "stripe";
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+
+export async function handler(event) {
+  if (event.httpMethod !== "POST") {
+    return { statusCode: 405, body: "Method Not Allowed" };
+  }
+
+  try {
+    const { price } = JSON.parse(event.body);
+    if (!price) return { statusCode: 400, body: "Missing price" };
+
+    const session = await stripe.checkout.sessions.create({
+      mode: price.endsWith("_SUB_ID") ? "subscription" : "payment",
+      line_items: [{ price, quantity: 1 }],
+      success_url:
+        (process.env.SUCCESS_URL || "https://YOUR-DOMAIN/success.html") +
+        "?session_id={CHECKOUT_SESSION_ID}",
+      cancel_url: process.env.CANCEL_URL || "https://YOUR-DOMAIN/cancel.html",
+      allow_promotion_codes: true
+    });
+
+    return { statusCode: 200, body: JSON.stringify({ url: session.url }) };
+  } catch (err) {
+    return { statusCode: 500, body: err.message };
+  }
+}
